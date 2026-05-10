@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京都修学旅行 完全行程ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C41E3A;
+    --red-light: #e8495e;
+    --gold: #B8860B;
+    --gold-light: #D4A017;
+    --ink: #1a1208;
+    --paper: #FAF7F0;
+    --paper-dark: #F0EBE0;
+    --gray: #6b6358;
+    --gray-light: #9c9489;
+    --green: #2D6A4F;
+    --blue: #1a3a6b;
+    --orange: #D4621A;
+    --shadow: rgba(0,0,0,0.12);
+    --now-color: #7C3AED;
+    --now-bg: #EDE9FE;
+    --now-border: #A78BFA;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '京';
+    position: absolute;
+    right: -10px; top: -20px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 180px;
+    opacity: 0.06;
+    color: var(--gold);
+    line-height: 1;
+    pointer-events: none;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  header .subtitle {
+    color: var(--gray-light);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* CLOCK BAR */
+  #clock-bar {
+    background: var(--now-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  #clock-bar .time-display {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    background: rgba(255,255,255,0.15);
+    padding: 2px 12px;
+    border-radius: 6px;
+  }
+  #clock-bar .now-label {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+  #current-spot {
+    font-size: 13px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 4px 12px;
+    max-width: 280px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .tab {
+    flex: 1;
+    padding: 12px 4px;
+    text-align: center;
+    color: var(--gray-light);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+  .tab.active { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+  .tab:hover:not(.active) { color: var(--paper); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 60px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION TITLE */
+  .sec-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--paper-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-title span { width: 6px; height: 24px; background: var(--red); display: inline-block; flex-shrink: 0; }
+
+  /* SUMMARY BAR */
+  .summary-bar {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
+  .summary-bar .item { display: flex; flex-direction: column; gap: 2px; }
+  .summary-bar .item .label { color: var(--gray-light); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .summary-bar .item .val { font-weight: 700; font-size: 15px; font-family: 'Noto Serif JP', serif; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 0 14px;
+    margin-bottom: 4px;
+    transition: opacity 0.3s;
+  }
+  .tl-item.past { opacity: 0.45; }
+  .tl-item.current { opacity: 1; }
+  .tl-item.future { opacity: 0.85; }
+
+  .tl-time {
+    text-align: right;
+    padding-top: 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    font-family: 'Noto Serif JP', serif;
+    white-space: nowrap;
+  }
+  .tl-item.current .tl-time { color: var(--now-color); font-size: 14px; }
+
+  .tl-body { position: relative; padding-left: 24px; }
+  .tl-body::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--paper-dark);
+  }
+  .tl-dot {
+    position: absolute;
+    left: -6px; top: 20px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--gray-light);
+    z-index: 1;
+  }
+  .tl-dot.place { border-color: var(--red); background: var(--red); }
+  .tl-dot.move  { border-color: var(--gold); background: var(--gold); }
+  .tl-dot.food  { border-color: var(--green); background: var(--green); }
+  .tl-dot.hotel { border-color: var(--blue); background: var(--blue); }
+
+  /* NOW indicator dot */
+  .tl-item.current .tl-dot {
+    border-color: var(--now-color) !important;
+    background: var(--now-color) !important;
+    width: 18px; height: 18px;
+    left: -8px; top: 18px;
+    box-shadow: 0 0 0 4px rgba(124,58,237,0.25);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 4px rgba(124,58,237,0.25); }
+    50%      { box-shadow: 0 0 0 8px rgba(124,58,237,0.10); }
+  }
+
+  /* NOW bar inside card */
+  .now-bar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--now-bg);
+    border: 2px solid var(--now-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--now-color);
+    margin-bottom: 10px;
+  }
+  .tl-item.current .now-bar { display: flex; }
+  .now-bar .dot-blink {
+    width: 8px; height: 8px;
+    background: var(--now-color);
+    border-radius: 50%;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* CARDS */
+  .tl-card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 8px 0 4px;
+    box-shadow: 0 1px 4px var(--shadow);
+    border-left: 4px solid var(--paper-dark);
+    transition: box-shadow 0.3s;
+  }
+  .tl-card.place { border-left-color: var(--red); }
+  .tl-card.move  { border-left-color: var(--gold); }
+  .tl-card.food  { border-left-color: var(--green); }
+  .tl-card.hotel { border-left-color: var(--blue); }
+  .tl-item.current .tl-card {
+    box-shadow: 0 0 0 2px var(--now-border), 0 4px 16px rgba(124,58,237,0.18);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .tag.place { background: #FEE2E2; color: var(--red); }
+  .tag.move  { background: #FEF9C3; color: var(--gold); }
+  .tag.food  { background: #D1FAE5; color: var(--green); }
+  .tag.hotel { background: #DBEAFE; color: var(--blue); }
+
+  .card-detail { font-size: 13px; color: var(--gray); line-height: 1.8; }
+  .card-detail strong { color: var(--ink); }
+  .card-detail .route-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  .route-line .icon { flex-shrink: 0; margin-top: 2px; }
+
+  .info-box {
+    background: var(--paper-dark);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+  .info-box .label { font-weight: 700; font-size: 11px; letter-spacing: 0.08em; margin-bottom: 3px; }
+
+  /* RECOVERY — 2 alt routes (no taxi) */
+  .recovery {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .rec-box {
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .rec-box.alt  { background: #EFF6FF; border: 1px solid #BFDBFE; }
+  .rec-box.alt2 { background: #F0FDF4; border: 1px solid #86EFAC; }
+  .rec-box .rec-title { font-weight: 700; font-size: 11px; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .rec-box.alt  .rec-title { color: var(--blue); }
+  .rec-box.alt2 .rec-title { color: var(--green); }
+
+  /* FEE BADGE */
+  .fee-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FEF3C7;
+    border: 1px solid #FCD34D;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #92400E;
+  }
+
+  /* SKIP */
+  .skip-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #F3F4F6;
+    border: 1px dashed #9CA3AF;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: #6B7280;
+    font-weight: 700;
+  }
+
+  /* CHECKLIST */
+  .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .check-card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .check-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--paper-dark);
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .check-item .box {
+    width: 16px; height: 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s;
+  }
+  .check-item .box.checked { background: var(--green); border-color: var(--green); }
+  .check-item .box.checked::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 10px;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+
+  /* DEST CARDS */
+  .dest-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dest-card {
+    background: white;
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .dest-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--red);
+  }
+  .dest-card h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .dest-card .read { font-size: 11px; color: var(--gray-light); margin-bottom: 8px; letter-spacing: 0.05em; }
+  .dest-card .direction-card {
+    background: var(--paper-dark);
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 8px;
+  }
+  .speech-bubble {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.7;
+    color: var(--ink);
+    position: relative;
+  }
+  .speech-bubble::before {
+    content: '💬 聞き方';
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* RECOVERY TABLE */
+  .rec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .rec-table td { padding: 8px 10px; }
+  .rec-table tr:nth-child(odd) { background: var(--paper-dark); }
+  .rec-table .rt-label { font-weight: 700; width: 110px; }
+  .rec-table .rt-blue  { color: var(--blue); }
+  .rec-table .rt-green { color: var(--green); }
+
+  @media (max-width: 600px) {
+    .recovery { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr; }
+    .dest-cards { grid-template-columns: 1fr; }
+    header { padding: 20px; }
+    header h1 { font-size: 20px; }
+    .tl-item { grid-template-columns: 56px 1fr; }
+    #clock-bar { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">修学旅行 完全ガイド 2026</div>
+  <h1>京都一日行程表<br><small style="font-size:16px;font-weight:400;">刷新版 + リスク管理計画</small></h1>
+  <div class="subtitle">ホテル近江屋 発着 ／ 清水寺→平安神宮→二条城→東寺→伏見稲荷→京都駅</div>
+</header>
+
+<!-- CLOCK BAR -->
+<div id="clock-bar">
+  <div>
+    <div class="now-label">現在時刻</div>
+    <div class="time-display" id="clock-time">--:--</div>
+  </div>
+  <div style="flex:1;">
+    <div class="now-label">いまの行程</div>
+    <div id="current-spot">読込中…</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('schedule',this)">📋 行程表</div>
+  <div class="tab" onclick="showTab('checklist',this)">✅ チェック</div>
+  <div class="tab" onclick="showTab('recovery',this)">🆘 トラブル</div>
+  <div class="tab" onclick="showTab('cards',this)">🗺️ 行き先カード</div>
+</div>
+
+<main>
+
+<!-- ===== TAB 1: SCHEDULE ===== -->
+<div id="tab-schedule" class="section active">
+
+  <div class="summary-bar">
+    <div class="item"><span class="label">訪問スポット</span><span class="val">5か所</span></div>
+    <div class="item"><span class="label">総移動時間（目安）</span><span class="val">約150分</span></div>
+    <div class="item"><span class="label">交通費（概算）</span><span class="val">約730円</span></div>
+    <div class="item"><span class="label">拝観料合計</span><span class="val">1,100円</span></div>
+    <div class="item"><span class="label">全行程バッファ</span><span class="val">20%込</span></div>
+  </div>
+
+  <div class="sec-title"><span></span>刷新された行程表</div>
+
+  <div class="timeline" id="timeline">
+
+    <!-- 1 ホテル -->
+    <div class="tl-item" data-start="480" data-end="488">
+      <div class="tl-time">08:00</div>
+      <div class="tl-body">
+        <div class="tl-dot hotel"></div>
+        <div class="tl-card hotel">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">☆ ホテル近江屋 出発 <span class="tag hotel">スタート</span></div>
+          <div class="card-detail">
+            集合・点呼後に出発。現金（拝観料・食費）の確認をここで。<br>
+            <strong>📍 ホテルを出て左（北）へ徒歩3分</strong> → 烏丸六条バス停（東側で乗車）
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 移動① バス206 -->
+    <div class="tl-item" data-start="488" data-end="510">
+      <div class="tl-time">08:08</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚌 移動① バス → 清水寺 <span class="tag move">バス</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚏</span>
+              <span><strong>烏丸六条バス停</strong>（道路の東側）<br>
+              「<strong>206系統 北大路バスターミナル行き</strong>」に乗る<br>
+              ⏱ 約12分　💴 230円（現金）</span>
+            </div>
+            <div class="route-line"><span class="icon">🔽</span>
+              <span><strong>「清水道」バス停</strong>で下車 → 坂を上って徒歩約9分</span>
+            </div>
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（バス満員時）</div>
+              同じ乗り場に来る<strong>207系統（東福寺・四条河原町行き）</strong>に乗る → 同じ「清水道」で下車。次のバスまで5〜10分待って乗れる。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（さらに遅れた場合）</div>
+              烏丸六条バス停から<strong>100系統（清水寺・銀閣寺行き）</strong>に乗車 → 「五条坂」下車 → 徒歩10分で清水寺。渋滞時は少し遅くなる可能性あり。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 清水寺 -->
+    <div class="tl-item" data-start="510" data-end="570">
+      <div class="tl-time">08:30</div>
+      <div class="tl-body">
+        <div class="tl-dot place"></div>
+        <div class="tl-card place">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">◎ 清水寺 見学 <span class="tag place">見学</span><span class="fee-badge">💴 200円</span></div>
+          <div class="card-detail">
+            <strong>仁王門・三重塔・本堂（清水の舞台）</strong> を見学。<br>
+            📍 清水道バス停から産寧坂を上り、仁王門まで9分。チケット売り場は仁王門手前右側。<br>
+            <strong>⏱ 見学時間：60分（9:30出発目安）</strong>
+          </div>
+          <div class="info-box">
+            <div class="label">省略可能ポイント（時間が押したら）</div>
+            <span class="skip-note">省略OK</span> 音羽の滝・地主神社の参拝をカット → 10〜15分短縮
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 移動② 地下鉄推奨 -->
+    <div class="tl-item" data-start="570" data-end="600">
+      <div class="tl-time">09:30</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚇 移動② 地下鉄 → 平安神宮 <span class="tag move">地下鉄（推奨）</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>清水寺を出て産寧坂・二年坂を北へ → 徒歩約15分で <strong>地下鉄「東山駅」</strong></span>
+            </div>
+            <div class="route-line"><span class="icon">🚇</span>
+              <span>東山駅 <strong>1番線（太秦天神川方面・下り）</strong> に乗車<br>
+              → <strong>「京都市役所前駅」</strong> 下車（2駅・約4分）💴 210円</span>
+            </div>
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>3番出口から北東へ徒歩約15分 → 平安神宮大鳥居</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="label">🔑 コツ</div>
+            東山駅の出口は「2番出口」が三条通南側に出る。平安神宮の案内板に沿って北へ進む。
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（バス）</div>
+              「清水道」バス停から<strong>206系統 → 「東山二条・岡崎公園口」下車 → 徒歩1分</strong>。約20分だが渋滞リスクあり。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（別バス）</div>
+              「清水道」から<strong>100系統（銀閣寺行き） → 「岡崎公園 美術館・平安神宮前」下車</strong> → 徒歩1分。約25分。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 平安神宮 -->
+    <div class="tl-item" data-start="600" data-end="645">
+      <div class="tl-time">10:00</div>
+      <div class="tl-body">
+        <div class="tl-dot place"></div>
+        <div class="tl-card place">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">◎ 平安神宮 見学 <span class="tag place">見学</span><span class="fee-badge">💴 200円（神苑）</span></div>
+          <div class="card-detail">
+            <strong>大鳥居・応天門・大極殿</strong> を見学。神苑（庭園）は任意。<br>
+            📍 大鳥居は「岡崎公園・平安神宮前」バス停から1分。<br>
+            <strong>⏱ 見学時間：45分（10:45出発目安）</strong>
+          </div>
+          <div class="info-box">
+            <div class="label">省略可能ポイント</div>
+            <span class="skip-note">省略OK</span> 神苑（有料庭園）を省略 → 20分短縮。応天門・大極殿だけでも見応え十分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 移動③ 地下鉄 二条城 -->
+    <div class="tl-item" data-start="645" data-end="670">
+      <div class="tl-time">10:45</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚇 移動③ 地下鉄 → 二条城 <span class="tag move">地下鉄（推奨）</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>平安神宮 → 東山駅まで来た道を徒歩15分</span>
+            </div>
+            <div class="route-line"><span class="icon">🚇</span>
+              <span>東山駅 <strong>1番線（太秦天神川行き）</strong><br>
+              → <strong>「二条城前駅」</strong> 下車（3駅・約5分）💴 210円</span>
+            </div>
+            <div class="route-line"><span class="icon">🚶</span>
+              <span><strong>2番出口</strong>を出ると二条城東大手門まで徒歩約2分</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="label">🔑 コツ</div>
+            改札を出たら右（西）方向に「東大手門」の案内板あり。2番出口が一番近い。
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（バス）</div>
+              平安神宮前バス停から<strong>32系統または46系統（二条城方面）</strong> → 「二条城前」下車。約37分（渋滞あり）。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（バス乗継）</div>
+              岡崎公園口バス停から<strong>204系統（西大路通り方面）→ 「二条城前」下車</strong>。約40分。遅れが大きい場合は地下鉄が確実。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 二条城 -->
+    <div class="tl-item" data-start="670" data-end="720">
+      <div class="tl-time">11:10</div>
+      <div class="tl-body">
+        <div class="tl-dot place"></div>
+        <div class="tl-card place">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">◎ 二条城 見学 <span class="tag place">見学</span><span class="fee-badge">💴 400円</span></div>
+          <div class="card-detail">
+            <strong>東大手門・二の丸御殿・二の丸庭園</strong> を見学。<br>
+            売店でステッカー購入は二の丸御殿の出口付近。<br>
+            <strong>⏱ 見学時間：50分（12:00出発目安）</strong>
+          </div>
+          <div class="info-box">
+            <div class="label">省略可能ポイント</div>
+            <span class="skip-note">省略OK</span> 本丸御殿エリア・北中仕切門以北を省略 → 15〜20分短縮。二の丸御殿だけで見どころ十分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 昼食 -->
+    <div class="tl-item" data-start="720" data-end="780">
+      <div class="tl-time">12:00</div>
+      <div class="tl-body">
+        <div class="tl-dot food"></div>
+        <div class="tl-card food">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🍽️ 昼食（Lignum：平安神宮近く） <span class="tag food">昼食</span></div>
+          <div class="card-detail">
+            ⚠️ <strong>Lignumは平安神宮近くのため</strong>、以下2案を検討：<br><br>
+            <strong>案A（推奨）：</strong>平安神宮見学後にそのままLignumで昼食（10:45〜11:15頃）<br>
+            <strong>案B：</strong>二条城後にバスでLignum方面へ（二条城前 → 東山三条 → 徒歩15分、約40分）<br><br>
+            <strong>⏱ 昼食時間：45〜60分</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 移動④ 東寺 -->
+    <div class="tl-item" data-start="780" data-end="825">
+      <div class="tl-time">13:00</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚇 移動④ 地下鉄 → 東寺 <span class="tag move">地下鉄＋徒歩（推奨）</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚇</span>
+              <span>二条城前駅 <strong>2番線（六地蔵・浜大津方面・上り）</strong><br>
+              → <strong>「烏丸御池駅」</strong> 下車（1駅）→ 烏丸線に乗換<br>
+              → <strong>「京都駅」</strong> 下車（4駅）💴 260円</span>
+            </div>
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>京都駅中央口を出て南西方向へ徒歩約15分 → 東寺南大門</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="label">🔑 烏丸御池での乗換のコツ</div>
+            二条城前から来た場合：<strong>先頭車両</strong>に乗ると烏丸線乗換口（エスカレーター）がすぐ近く。案内板「烏丸線・京都駅方面」に沿って進む。
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（バス）</div>
+              二条城前バス停から<strong>9系統（西大路通・京都駅行き）</strong> → 「東寺東門前」下車 → 徒歩1分。約35〜40分（渋滞リスクあり）。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（バス別系統）</div>
+              二条城前バス停から<strong>26系統（京都駅方面）</strong> → 「東寺東門前」下車。約40分。9系統が満員時の代替。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 東寺 -->
+    <div class="tl-item" data-start="825" data-end="870">
+      <div class="tl-time">13:45</div>
+      <div class="tl-body">
+        <div class="tl-dot place"></div>
+        <div class="tl-card place">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">◎ 東寺 見学 <span class="tag place">見学</span><span class="fee-badge">💴 300円</span></div>
+          <div class="card-detail">
+            <strong>五重塔（外観）・金堂・講堂</strong> を見学。<br>
+            📍 最寄りバス停「東寺東門前」から東門まで徒歩1分。南大門は南側。<br>
+            <strong>⏱ 見学時間：45分（14:30出発目安）</strong>
+          </div>
+          <div class="info-box">
+            <div class="label">省略可能ポイント</div>
+            <span class="skip-note">省略OK</span> 宝物館（別料金）は省略可。五重塔外観・金堂・講堂のみ約30分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11 移動⑤ JR 伏見稲荷 -->
+    <div class="tl-item" data-start="870" data-end="900">
+      <div class="tl-time">14:30</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚃 移動⑤ JR → 伏見稲荷大社 <span class="tag move">JR（推奨）</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>東寺から南へ徒歩約15分 → <strong>JR京都駅（八条口側）</strong></span>
+            </div>
+            <div class="route-line"><span class="icon">🚃</span>
+              <span>JR奈良線 <strong>「城陽・奈良方面」</strong> に乗車<br>
+              ホーム：<strong>0番ホーム（一番西側・独立ホーム）</strong><br>
+              → <strong>「稲荷駅」</strong> 下車（次の駅・約4分）💴 150円</span>
+            </div>
+            <div class="route-line"><span class="icon">🚶</span>
+              <span>稲荷駅を出ると<strong>目の前が大鳥居</strong>（徒歩0分）</span>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="label">🔑 JR京都駅 0番ホームへの行き方</div>
+            八条口から入り、中央改札方向へ。「JR奈良線 0番ホーム」の案内板を探す。他のホームから少し離れているので5〜7分余裕を持って移動。
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（JR代替）</div>
+              JR京都駅が混雑 → 地下鉄烏丸線「竹田駅方面」行き → 「東福寺駅」で乗換 → JR奈良線「稲荷駅」へ。やや遠回りだが混雑回避に有効。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（バス）</div>
+              東寺付近バス停から市バス「稲荷大社前」方面行き → 所要約40分（JRが圧倒的に速いため、JRを強く推奨）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 伏見稲荷 -->
+    <div class="tl-item" data-start="900" data-end="960">
+      <div class="tl-time">15:00</div>
+      <div class="tl-body">
+        <div class="tl-dot place"></div>
+        <div class="tl-card place">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">◎ 伏見稲荷大社 見学＋食べ歩き <span class="tag place">見学</span><span class="fee-badge">💴 無料</span></div>
+          <div class="card-detail">
+            <strong>大鳥居・楼門・外拝殿・千本鳥居（奥社奉拝所まで）</strong> を見学。<br>
+            稲荷寿司食べ歩き → <strong>「祢ざめ家（ねざめや）」</strong>（京阪伏見稲荷駅近く）<br>
+            📍 大鳥居はJR稲荷駅の目の前。千本鳥居は本殿の右奥。<br>
+            <strong>⏱ 見学+食べ歩き：60分（16:00出発目安）</strong>
+          </div>
+          <div class="info-box">
+            <div class="label">省略可能ポイント</div>
+            <span class="skip-note">省略OK</span> 奥社奉拝所より奥（四ツ辻・山頂）は時間がかかるため省略推奨。千本鳥居 → 奥社奉拝所で引き返すと往復20〜25分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 移動⑥ JR 京都駅 -->
+    <div class="tl-item" data-start="960" data-end="975">
+      <div class="tl-time">16:00</div>
+      <div class="tl-body">
+        <div class="tl-dot move"></div>
+        <div class="tl-card move">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🚃 移動⑥ JR → 京都駅 <span class="tag move">JR</span></div>
+          <div class="card-detail">
+            <div class="route-line"><span class="icon">🚃</span>
+              <span>稲荷駅ホームはひとつだけ。「京都行き」に乗れば次の駅が京都駅。<br>
+              乗車時間：約5分　💴 150円</span>
+            </div>
+          </div>
+          <div class="recovery">
+            <div class="rec-box alt">
+              <div class="rec-title">🔵 代替ルートA（京阪）</div>
+              京阪「伏見稲荷駅」→ 京阪本線 → 「七条駅」下車 → 市バス206系統 → 「京都駅前」。約25〜30分。
+            </div>
+            <div class="rec-box alt2">
+              <div class="rec-title">🟢 代替ルートB（市バス）</div>
+              「稲荷大社前」バス停から市バス → 「京都駅前」方面。約30〜40分（JRが圧倒的に速い。バスは最終手段）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14 お土産 -->
+    <div class="tl-item" data-start="975" data-end="1020">
+      <div class="tl-time">16:15</div>
+      <div class="tl-body">
+        <div class="tl-dot food"></div>
+        <div class="tl-card food">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">🛍️ 京都駅 お土産タイム <span class="tag food">自由時間</span></div>
+          <div class="card-detail">
+            <strong>⏱ 約45分（17:00まで）</strong><br>
+            ポルタ地下街・京都駅ビル2F「お土産小路」が主な購入エリア。<br>
+            📍 JR中央改札を出て大階段下 または B1Fポルタ方面。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15 ホテル帰着 -->
+    <div class="tl-item" data-start="1020" data-end="1080">
+      <div class="tl-time">17:00</div>
+      <div class="tl-body">
+        <div class="tl-dot hotel"></div>
+        <div class="tl-card hotel">
+          <div class="now-bar"><div class="dot-blink"></div>▶ いまここにいます</div>
+          <div class="card-title">☆ ホテル近江屋 帰着 <span class="tag hotel">ゴール</span></div>
+          <div class="card-detail">
+            京都駅中央口を出て、烏丸通を北へ直進 → 六条通で左折してすぐ。<br>
+            📍 徒歩約10分。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+</div>
+
+<!-- ===== TAB 2: CHECKLIST ===== -->
+<div id="tab-checklist" class="section">
+  <div class="sec-title"><span></span>迷わないためのチェックリスト</div>
+  <div class="check-grid">
+
+    <div class="check-card">
+      <h3>💰 出発前の確認</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>現金：拝観料1,100円＋食費＋交通費（計2,000円以上）</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>支給スマホの充電が100%になっているか確認</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>Googleマップが使えるかネット接続を確認</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>「行き先カード」タブをスクリーンショットで保存</span></div>
+    </div>
+
+    <div class="check-card">
+      <h3>🚌 バス乗車の基本</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span><strong>後ろドアから乗って、前ドアから降りる</strong>（均一料金エリア）</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>乗る前に系統番号と行先の方面を必ず確認</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>降りる時に両替機で230円の小銭を準備してから降りる</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>満員で乗れない場合、次のバスを待つ（5〜10分後が多い）</span></div>
+    </div>
+
+    <div class="check-card">
+      <h3>🚇 地下鉄乗車の基本</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>東西線：太秦天神川（西）↔ 六地蔵・浜大津（東）の2方向</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>東山→二条城前は「1番線（太秦天神川方面・下り）」</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>烏丸御池での乗換：先頭車両に乗ると楽（案内板を必ず確認）</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>切符は自動販売機で目的駅を選んで購入</span></div>
+    </div>
+
+    <div class="check-card">
+      <h3>🚃 JR乗車の基本</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>JR奈良線は<strong>0番ホーム</strong>（京都駅の最西端）</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>稲荷駅はJR京都駅の次の駅（1駅だけ）</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>稲荷駅はホームが1本だけなので乗り間違えない</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>運賃150円は自動販売機で買える（現金）</span></div>
+    </div>
+
+    <div class="check-card">
+      <h3>📱 Googleマップのコツ</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>GPS（位置情報）がONになっているか確認してから使う</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>「経路」→「電車・バス」タブで複数ルートを比較できる</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>地図を回転させずに進む方向だけ確認してから歩く</span></div>
+    </div>
+
+    <div class="check-card">
+      <h3>⏰ 時間が押したときの判断</h3>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>15分以上遅れ → 次のスポットの滞在を短縮</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>30分以上遅れ → 「省略OKポイント」をカット</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>伏見稲荷は最後なので早めに切り上げが一番やりやすい</span></div>
+      <div class="check-item"><div class="box" onclick="toggleCheck(this)"></div><span>判断に迷ったら引率の先生に必ず相談する</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 3: RECOVERY ===== -->
+<div id="tab-recovery" class="section">
+  <div class="sec-title"><span></span>トラブル発生時の解決マニュアル</div>
+  <div style="display:flex; flex-direction:column; gap:14px;">
+
+    <div class="dest-card" style="grid-column:1/-1;">
+      <h3>① ホテル → 清水寺</h3>
+      <div class="read">（烏丸六条バス停 → 清水道）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>市バス206系統（北大路バスターミナル行き）→ 清水道下車</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>同じ乗り場に来る<strong>207系統（東福寺・四条河原町行き）</strong>→ 同じ「清水道」で下車</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td><strong>100系統（清水寺・銀閣寺行き）</strong>→「五条坂」下車→徒歩10分。大幅遅延時の選択肢。</td></tr>
+      </table>
+    </div>
+
+    <div class="dest-card">
+      <h3>② 清水寺 → 平安神宮</h3>
+      <div class="read">（東山駅 → 京都市役所前）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>徒歩15分→東山駅→地下鉄東西線（1番線）→市役所前駅3番出口→徒歩15分</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>清水道バス停→<strong>206系統</strong>→「東山二条・岡崎公園口」下車→徒歩1分（約20分、渋滞リスクあり）</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td>清水道バス停→<strong>100系統（銀閣寺行き）</strong>→「岡崎公園 美術館・平安神宮前」下車→徒歩1分（約25分）</td></tr>
+      </table>
+    </div>
+
+    <div class="dest-card">
+      <h3>③ 平安神宮 → 二条城</h3>
+      <div class="read">（東山駅 → 二条城前駅2番出口）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>東山駅→地下鉄東西線1番線→二条城前駅・2番出口→徒歩2分</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>岡崎公園前バス停→<strong>32系統または46系統（二条城方面）</strong>→「二条城前」下車（約37分）</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td>岡崎公園口バス停→<strong>204系統（西大路通り方面）</strong>→「二条城前」下車（約40分）</td></tr>
+      </table>
+    </div>
+
+    <div class="dest-card">
+      <h3>④ 二条城 → 東寺</h3>
+      <div class="read">（二条城前駅→烏丸御池乗換→京都駅→徒歩）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>地下鉄東西線→烏丸御池（先頭車両で乗換が楽）→烏丸線→京都駅→徒歩15分（計25分）</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>二条城前バス停→<strong>9系統（西大路通・京都駅行き）</strong>→「東寺東門前」下車（約35〜40分）</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td>二条城前バス停→<strong>26系統（京都駅方面）</strong>→「東寺東門前」下車（約40分）。9系統が満員の場合の代替。</td></tr>
+      </table>
+    </div>
+
+    <div class="dest-card">
+      <h3>⑤ 東寺 → 伏見稲荷大社</h3>
+      <div class="read">（京都駅0番ホーム→JR稲荷駅）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>東寺→徒歩15分→京都駅0番ホーム→JR奈良線→稲荷駅（4分）</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>地下鉄烏丸線→「東福寺駅」でJR奈良線に乗換→「稲荷駅」下車。0番ホームが混雑時の代替。</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td>東寺付近バス停から市バス→「稲荷大社前」方面（約40分）。JRが使えない最終手段として。</td></tr>
+      </table>
+    </div>
+
+    <div class="dest-card">
+      <h3>⑥ 伏見稲荷 → 京都駅 → ホテル</h3>
+      <div class="read">（JR稲荷駅→JR京都駅→徒歩10分）</div>
+      <table class="rec-table">
+        <tr><td class="rt-label">メインルート</td><td>JR奈良線→京都駅→烏丸通を北へ徒歩10分でホテル</td></tr>
+        <tr><td class="rt-label rt-blue">🔵 代替A</td><td>京阪「伏見稲荷駅」→京阪本線→「七条駅」→市バス206系統→「京都駅前」（約25〜30分）</td></tr>
+        <tr><td class="rt-label rt-green">🟢 代替B</td><td>「稲荷大社前」バス停から市バス→「京都駅前」方面（約30〜40分）。JR使用不可の際の最終手段。</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== TAB 4: DESTINATION CARDS ===== -->
+<div id="tab-cards" class="section">
+  <div class="sec-title"><span></span>行き先カード（迷ったら見せる）</div>
+  <p style="font-size:13px; color:var(--gray); margin-bottom:20px;">
+    道に迷ったら、駅員さんや近くのお店の人に <strong>このカードを見せて</strong> 聞いてみよう。スクリーンショットを撮っておくと安心。
+  </p>
+
+  <div class="dest-cards">
+
+    <div class="dest-card">
+      <h3>清水寺</h3>
+      <div class="read">きよみずでら</div>
+      <div class="direction-card">
+        📍 最寄りバス停<br>
+        <strong>清水道（きよみずみち）</strong><br>
+        市バス206・207系統
+      </div>
+      <div class="speech-bubble">
+        「すみません、清水寺に行きたいんですけど、<br>
+        どのバスに乗ればいいですか？」
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <h3>平安神宮</h3>
+      <div class="read">へいあんじんぐう</div>
+      <div class="direction-card">
+        📍 最寄り駅<br>
+        <strong>東山駅（ひがしやまえき）</strong><br>
+        地下鉄東西線
+      </div>
+      <div class="speech-bubble">
+        「すみません、平安神宮に行きたいんですけど、<br>
+        地下鉄の東山駅はどこですか？」
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <h3>二条城</h3>
+      <div class="read">にじょうじょう</div>
+      <div class="direction-card">
+        📍 最寄り駅<br>
+        <strong>二条城前駅（にじょうじょうまええき）</strong><br>
+        地下鉄東西線・2番出口
+      </div>
+      <div class="speech-bubble">
+        「すみません、二条城に行きたいんですけど、<br>
+        二条城前駅はどこですか？」
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <h3>東寺</h3>
+      <div class="read">とうじ</div>
+      <div class="direction-card">
+        📍 最寄りバス停<br>
+        <strong>東寺東門前（とうじひがしもんまえ）</strong><br>
+        または京都駅から徒歩15分
+      </div>
+      <div class="speech-bubble">
+        「すみません、東寺に行きたいんですけど、<br>
+        どのバスに乗ればいいですか？」
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <h3>伏見稲荷大社</h3>
+      <div class="read">ふしみいなりたいしゃ</div>
+      <div class="direction-card">
+        📍 最寄り駅<br>
+        <strong>稲荷駅（いなりえき）</strong><br>
+        JR奈良線・京都駅0番ホーム
+      </div>
+      <div class="speech-bubble">
+        「すみません、伏見稲荷に行きたいんですけど、<br>
+        JR奈良線の0番ホームはどこですか？」
+      </div>
+    </div>
+
+    <div class="dest-card">
+      <h3>ホテル近江屋 / 京都駅</h3>
+      <div class="read">ほてるおうみや</div>
+      <div class="direction-card">
+        📍 帰り道<br>
+        <strong>烏丸六条（からすまろくじょう）</strong><br>
+        京都駅から北へ徒歩10分
+      </div>
+      <div class="speech-bubble">
+        「すみません、京都駅に行きたいんですけど、<br>
+        どこから乗ればいいですか？」
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+
+<script>
+// ---- TAB SWITCHING ----
+function showTab(name, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+// ---- CLOCK + CURRENT POSITION ----
+const SCHEDULE = [
+  { start: 480,  end: 488,  label: '🏨 ホテル近江屋 出発' },
+  { start: 488,  end: 510,  label: '🚌 移動① バスで清水寺へ' },
+  { start: 510,  end: 570,  label: '⛩️ 清水寺 見学中' },
+  { start: 570,  end: 600,  label: '🚇 移動② 地下鉄で平安神宮へ' },
+  { start: 600,  end: 645,  label: '⛩️ 平安神宮 見学中' },
+  { start: 645,  end: 670,  label: '🚇 移動③ 地下鉄で二条城へ' },
+  { start: 670,  end: 720,  label: '🏯 二条城 見学中' },
+  { start: 720,  end: 780,  label: '🍽️ 昼食（Lignum）' },
+  { start: 780,  end: 825,  label: '🚇 移動④ 地下鉄で東寺へ' },
+  { start: 825,  end: 870,  label: '⛩️ 東寺 見学中' },
+  { start: 870,  end: 900,  label: '🚃 移動⑤ JRで伏見稲荷へ' },
+  { start: 900,  end: 960,  label: '⛩️ 伏見稲荷大社 見学中' },
+  { start: 960,  end: 975,  label: '🚃 移動⑥ JRで京都駅へ' },
+  { start: 975,  end: 1020, label: '🛍️ 京都駅 お土産タイム' },
+  { start: 1020, end: 1080, label: '🏨 ホテル近江屋 帰着' },
+];
+
+function getMinutes() {
+  const now = new Date();
+  return now.getHours() * 60 + now.getMinutes();
+}
+
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock-time').textContent = h + ':' + m + ':' + s;
+
+  const mins = now.getHours() * 60 + now.getMinutes();
+
+  // find current schedule item
+  let current = null;
+  for (let i = 0; i < SCHEDULE.length; i++) {
+    if (mins >= SCHEDULE[i].start && mins < SCHEDULE[i].end) {
+      current = SCHEDULE[i]; break;
+    }
+  }
+
+  const spotEl = document.getElementById('current-spot');
+  if (mins < SCHEDULE[0].start) {
+    spotEl.textContent = '⏳ 旅行開始前（8:00スタート）';
+  } else if (mins >= SCHEDULE[SCHEDULE.length-1].end) {
+    spotEl.textContent = '✅ 本日の行程は終了しました';
+  } else if (current) {
+    spotEl.textContent = current.label;
+  } else {
+    spotEl.textContent = '移動中 / 確認してください';
+  }
+
+  // Update timeline item states
+  const items = document.querySelectorAll('.tl-item');
+  items.forEach(item => {
+    const s = parseInt(item.dataset.start);
+    const e = parseInt(item.dataset.end);
+    item.classList.remove('past','current','future');
+    if (mins >= e) {
+      item.classList.add('past');
+    } else if (mins >= s && mins < e) {
+      item.classList.add('current');
+      // scroll into view once (first time)
+      if (!item.dataset.scrolled) {
+        item.dataset.scrolled = '1';
+        setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400);
+      }
+    } else {
+      item.classList.add('future');
+    }
+  });
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+// ---- CHECKLIST ----
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+</script>
+</body>
+</html>
